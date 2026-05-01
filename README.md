@@ -1,4 +1,4 @@
-# miner_relay_protocol
+# DrRootX
 
 A modular, V2Ray/Xray-inspired relay proxy in Python — designed for **learning**
 protocol architecture: framing, AEAD, transports, multiplexing, padding/timing.
