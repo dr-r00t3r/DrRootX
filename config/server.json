@@ -1,0 +1,36 @@
+{
+  "log_level": "INFO",
+  "inbound": {
+    "type": "tcp",
+    "listen": "0.0.0.0",
+    "port": 9000
+  },
+  "transport": {
+    "type": "tcp",
+    "tls": {
+      "enabled": false,
+      "cert_file": "certs/server.crt",
+      "key_file": "certs/server.key"
+    },
+    "websocket": {
+      "path": "/relay"
+    }
+  },
+  "protocol": {
+    "psk_hex": "8f1a2b3c4d5e6f708192a3b4c5d6e7f808192a3b4c5d6e7f8091a2b3c4d5e6f7",
+    "auth_uuids": [
+      "11111111-2222-3333-4444-555555555555"
+    ],
+    "padding": {
+      "enabled": true,
+      "max_pad_bytes": 256
+    },
+    "timing": {
+      "enabled": true,
+      "max_jitter_ms": 5
+    },
+    "mux": {
+      "enabled": true
+    }
+  }
+}

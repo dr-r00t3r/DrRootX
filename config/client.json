@@ -1,0 +1,46 @@
+{
+  "log_level": "INFO",
+  "inbound": {
+    "type": "socks5",
+    "listen": "127.0.0.1",
+    "port": 1080
+  },
+  "outbound": {
+    "server_host": "127.0.0.1",
+    "server_port": 9000
+  },
+  "transport": {
+    "type": "tcp",
+    "tls": {
+      "enabled": false,
+      "server_name": "example.com",
+      "ca_file": null,
+      "insecure_skip_verify": true
+    },
+    "websocket": {
+      "path": "/relay",
+      "host_header": "example.com"
+    }
+  },
+  "protocol": {
+    "psk_hex": "8f1a2b3c4d5e6f708192a3b4c5d6e7f808192a3b4c5d6e7f8091a2b3c4d5e6f7",
+    "auth_uuid": "11111111-2222-3333-4444-555555555555",
+    "padding": {
+      "enabled": true,
+      "max_pad_bytes": 256
+    },
+    "timing": {
+      "enabled": true,
+      "max_jitter_ms": 5
+    },
+    "mux": {
+      "enabled": true
+    },
+    "reconnect": {
+      "enabled": true,
+      "max_attempts": 10,
+      "initial_delay_ms": 200,
+      "max_delay_ms": 5000
+    }
+  }
+}
